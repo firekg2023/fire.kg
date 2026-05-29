@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <title>Швейное производство FIRE.PRO | Пошив одежды оптом Бишкек</title>
+    <style>
+       @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+       * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #fdfdfd;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        /* КРАСИВАЯ ФИКСИРОВАННАЯ ШАПКА */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #f0f0f0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            border: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+/* Базовые настройки для логотипа, чтобы анимация работала плавно */
+.magic-logo {
+    height: 30px; /* Настройте высоту под вашу шапку */
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* Включаем сразу две независимые анимации: покачивание и пульсацию свечения */
+    animation: 
+        logoWobble 3s infinite ease-in-out, 
+        logoGlow 2.5s infinite ease-in-out;
+}
+
+/* 1. АНИМАЦИЯ КОЛЫХАНИЯ (Имитация живого огня) */
+@keyframes logoWobble {
+    0%, 100% { 
+        transform: rotate(-1.5deg) scale(1); 
+    }
+    50% { 
+        transform: rotate(1.5deg) scale(1.02); /* Логотип чуть-чуть укрупняется и наклоняется */
+    }
+}
+
+/* 2. АНИМАЦИЯ ФАНТАСТИЧЕСКОГО СВЕЧЕНИЯ (Эффект пульсирующего неона) */
+@keyframes logoGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 4px rgba(255, 69, 0, 0.4)) 
+                drop-shadow(0 0 10px rgba(255, 140, 0, 0.2));
+    }
+    50% {
+        /* В пике анимации создается глубокое многослойное огненное свечение */
+        filter: drop-shadow(0 0 12px rgba(255, 69, 0, 0.8)) 
+                drop-shadow(0 0 25px rgba(255, 140, 0, 0.6))
+                brightness(1.1); /* Сам логотип становится капельку ярче */
+    }
+}
+
+/* 3. ЭФФЕКТ ПРИ НАВЕДЕНИИ КУРСОРA (Логотип эффектно "вспыхивает") */
+.magic-logo:hover {
+    animation-play-state: paused; /* При наведении покачивание замирает, чтобы было удобно кликнуть */
+    transform: scale(1.1) translateY(-2px); /* Картинка увеличивается и приподнимается */
+    
+    /* Мощный взрыв неонового света */
+    filter: drop-shadow(0 0 20px #ff4500) 
+            drop-shadow(0 0 40px #ff8c00) 
+            brightness(1.25);
+}
+        .logo-text {
+            font-family: 'Caveat', cursive;
+            font-size: 27px;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: 1.5px;
+        }
+
+        .logo-text span {
+            color: #ff4500;
+        }
+
+        .nav-area a {
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 25px;
+            transition: color 0.3s;
+        }
+
+        .nav-area a:hover {
+            color: #ff4500;
+        }
+
+        .phone-link {
+            font-weight: 700 !important;
+            color: #1a1a1a !important;
+        }
+
+        /* HERO SECTION */
+       
+ .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f1f1f1 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+         .hero-badge {
+            display: inline-block;
+            background-color: #ff4500;
+            color: #fff;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #111;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #444;
+            margin-bottom: 35px;
+        }
+
+      
+        
+        .btn-main {
+            display: inline-block;
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 18px 38px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            background-color: #ff4500;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.3);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: #ff4500;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* WHAT WE SEW (PRODUCTS) */
+        
+        /* Контейнер для всей сетки */
+
+
+/* Главная магия для картинок */
+
+
+        /* Контейнер, который выведет все 12 фотографий на экран */
+.full-gallery {
+    display: grid;
+    /* Создает сетку из 4 колонок. Элементы свыше 4 автоматически уходят на новый ряд */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;                             /* Расстояние между карточками */
+    width: 100%;
+    max-width: 1200px;                     /* Ограничение максимальной ширины галереи */
+    margin: 40px auto;                     /* Центрирование блока на странице */
+    padding: 0 15px;
+}
+
+/* Стили для каждой из 12 картинок */
+.full-gallery img {
+    width: 100%;                           /* Растягивается на всю ширину своей ячейки */
+    height: 420px;                         /* Высота картинок (можно настроить под ваш дизайн) */
+    object-fit: cover;                     /* Фотографии сохраняют пропорции и заполняют блоки */
+    border-radius: 10px;                    /* Аккуратное скругление углов */
+    display: block;
+    transition: transform 0.3s ease;       /* Плавный эффект при наведении */
+}
+
+/* Эффект при наведении на любое фото */
+.full-gallery img:hover {
+    transform: scale(1.02);                /* Картинка слегка увеличивается */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Появляется мягкая тень */
+}
+
+/* Адаптивность для мобильных телефонов */
+@media (max-width: 992px) {
+    .full-gallery {
+        grid-template-columns: repeat(2, 1fr); /* На планшетах будет 2 колонки (6 рядов) */
+    }
+}
+
+@media (max-width: 480px) {
+    .full-gallery {
+        grid-template-columns: 1fr;            /* На телефонах фото встанут в 1 колонку */
+    }
+}
+       
+
+        /* Эта сетка включится ТОЛЬКО для блока с классом .product-gallery-grid */
+
+
+       /* Специальная сетка для блока видео */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Делит строку на 2 равные колонки */
+    gap: 30px; /* Расстояние между видеороликами */
+    width: 100%;
+    max-width: 1140px; /* Расширяем общую ширину, так как видео теперь два */
+    margin: 0 auto;
+}
+.containery{
+    background-color: #111;
+    color: #ffffff;
+      padding: 60px, 0;
+      width: 100%;
+}
+
+/* Обновленный контейнер для каждого видео */
+
+/* Умная сетка для 8 видеороликов */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 видео в ряд на больших экранах */
+    gap: 20px; /* Уютный отступ между плеерами */
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* Компактный контейнер для каждого видео */
+.video-container {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #000000;
+    box-shadow: 0 10px 30px rgba(255, 69, 0, 0.08); 
+    border: 1px solid #222222;
+    aspect-ratio: 16 / 9; /* Либо поставь 9 / 16, если ВСЕ видео вертикальные */
+}
+
+.video-container video, 
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain; /* Картинка сжимается полностью, без обрезки краев */
+}
+
+/* АДАПТИВНОСТЬ ПОД РАЗНЫЕ ЭКРАНЫ */
+
+/* Планшеты: делаем 2 видео в ряд */
+@media (max-width: 992px) {
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+}
+
+/* Телефоны: выстраиваем по 1 видео в ряд, чтобы было удобно смотреть на ходу */
+@media (max-width: 576px) {
+    .video-grid {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+}
+
+ /* Если нужно сделать аккуратные скругленные углы */
+
+
+/* Пример для родительского контейнера, где лежат все видео */
+
+        /* Адаптивность: на телефонах видео встанут друг под друга */
+        @media (max-width: 768px) {
+    .video-grid {
+        grid-template-columns: 1fr; /* На мобильных — всего 1 колонка */
+        gap: 20px;
+    }
+}
+
+        /* WHY CHOOSE US */
+        .bg-light {
+            background-color: #f9f9f9;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .adv-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #eaeaea;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .adv-card:hover {
+            border-color: #ff4500;
+        }
+
+        .adv-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #fff5f2;
+            color: #ff4500;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            font-weight: bold;
+        }
+
+        .adv-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .adv-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            background-color: #fff;
+        }
+
+        .form-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #fdfdfd;
+            border: 1px solid #f0f0f0;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group label span {
+            color: #ff4500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ff4500;
+            box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            height: 100px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 60px 0;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #222;
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo h2 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo h2 span {
+            color: #ff4500;
+        }
+
+        .footer-contacts p {
+            margin-bottom: 8px;
+            text-align: right;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image img {
+                height: 380px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-contacts {
+                text-align: left !important;
+            }
+
+            .footer-contacts p {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                flex-direction: column;
+            }
+
+            .product-img {
+                width: 100%;
+                height: 220px;
+            }
+
+            .product-info {
+                width: 100%;
+                padding: 24px;
+            }
+
+            .form-box {
+                padding: 30px 20px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .nav-area {
+                display: none;
+            }
+        }
+        .family, span{
+            font-family: 'Caveat', cursive;
+            color: orange;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <header>
+        <div class="container">
+            <div class="header-box">
+                <a href="#" class="logo-area">
+                    <div class="logo-circle">
+                        <!-- Эмуляция SVG иконки огня из вашего логотипа -->
+                        <img width="30" height="30" src="https://img.icons8.com/emoji/48/fire.png" alt="fire" class="magic-logo"/>
+                            <path
+                                d="M12 2C12 2 17 6.5 17 11.5C17 14.5396 14.5396 17 11.5 17C8.46041 17 6 14.5396 6 11.5C6 9 7.5 5.5 12 2Z"
+                                fill="#FF4500" />
+                            <path
+                                d="M12 7C12 7 15 10 15 13C15 14.6569 13.6569 16 12 16C10.3431 16 9 14.6569 9 13C9 11.5 10.5 9 12 7Z"
+                                fill="#FFA500" />
+                        </svg>
+                    </div>
+                    <div class="logo-text">Fire<span>.kg</span></div>
+                </a>
+                <div class="nav-area">
+                    <a href="#services">Услуги</a>
+                    <a href="#production-video">Видео производства</a>
+                    <a href="#advantages">Преимущества</a>
+                    <a href="#calculate">Рассчитать стоимость</a>
+                    <a href="https://wa.me/996700666692" class="phone-link">+996 (700) 66 66 92</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="hero-badge">Производство полного цикла</div>
+                    <h1>Огненное качество.<br>Молниеносные сроки.<br>Пошив одежды.</h1>
+                    <p>Мы бренд "FIRE" более 10 лет на рынке. Специализируемся на производстве женской одежды брюк и
+                        юбок ,сочетая современный молодежный стиль ,комфорт и безупречную посадку . Главный акцент
+                        делаем на качестве изделий ,актуальных моделях и удобстве повседневной носке . Собственное
+                        производство позволяет нам контролировать качество на каждом этапе ,обеспечивать стабильные
+                        поставки и гибко подходить к запросам клиентов . И сотрудничаем с оптовыми покупателями
+                        ,селлерами маркетплейсов . Наши модели помогают партнерам масштабировать продажи,развивать бренд
+                        и выходить на миллионные обороты на маркетплейсах , благодаря востребованному ассортименту
+                        ,качеству и высокой повторяемости заказов .</p>
+                    <a href="#calculate" class="btn-main">Рассчитать стоимость партии</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Фото вашей первой модели (бежевый костюм-жилет) -->
+                    <img src="img/84807d5b-023e-48f4-843b-ffaa884398a8.jpg" alt="FIRE Одежда Премиум">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЧТО МЫ ШЬЕМ -->
+    
+  <section id="gallery" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наша коллекция</h2>
+                <p style="margin-top: 12px; color: #666; font-size: 15px;"></p>
+            </div>
+
+            
+</div>
+
+<div class="full-gallery">
+    <img src="img/5aaf08de-59bc-449a-b9a5-b8ce1411bab5.jpg" alt="Одежда 1">
+    <img src="img/77be9566-f68d-4acc-80d9-65ceeb19c9f4.jpg" alt="Одежда 2">
+    <img src="img/8102d8ab-6e90-44f2-b82a-3a248f01c027.jpg" alt="Одежда 3">
+    <img src="img/84807d5b-023e-48f4-843b-ffaa884398a8.jpg" alt="Одежда 4">
+    <img src="img/cee562bf-0792-48a8-a9a8-672e8827ffde.jpg" alt="Одежда 5">
+    <img src="img/fc136af9-2ad6-4afc-90de-45e1d53b7ed3.jpg" alt="Одежда 6">
+    <img src="img/WhatsApp Image 2026-05-28 at 10.29.23 (1).jpeg" alt="Одежда 7">
+    <img src="img/WhatsApp Image 2026-05-28 at 10.29.24 (1).jpeg" alt="Одежда 8">
+    <img src="img/WhatsApp Image 2026-05-28 at 10.29.24 (2).jpeg" alt="Одежда 9">
+    <img src="img/WhatsApp Image 2026-05-28 at 10.29.24 (3).jpeg" alt="Одежда 10">
+    <img src="img/WhatsApp Image 2026-05-28 at 10.29.24 (4).jpeg" alt="Одежда 11">
+    <img src="img/WhatsApp Image 2026-05-28 at 10.29.24.jpeg" alt="Одежда 12">
+</div>
+  </section>
+             
+                 <section id="production-video" class="video-section">
+    <div class="containery">
+        <div class="section-header" style="margin-bottom: 40px;">
+            <h2 style="color: #fff;"></h2>
+            <p style="margin-top: 12px; color: #aaa; font-size: 15px;"></p>
+        </div>
+        
+        <div class="video-grid">
+            
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 11.39.27.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 11.52.36.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 18.43.48.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 18.44.01.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 18.44.11.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 18.44.20.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 18.44.28.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="video/WhatsApp Video 2026-05-28 at 18.44.34.mp4" type="video/mp4">
+                </video> 
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- ПОЧЕМУ ВЫБИРАЮТ FIRE -->
+    <section id="advantages" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему выбирают <span>Fire</span></h2>
+            </div>
+
+            <div class="advantages-grid">
+                <div class="adv-card">
+                    <div class="adv-icon">🔥</div>
+                    <h3></h3>
+                    <p>Мы создаем коллекции , которые помогают нашим селлерам и оптовикам привлекать внимание
+                        ,выделяться и оставаться в памяти покупателей . </p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">🧵</div>
+                    <h3></h3>
+                    <p>Собственное производство позволяет контролировать качество на каждом этапе , обеспечивать стабильные поставки и гибко подходить к запросам клиентов .
+                    </p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">📐</div>
+                    <h3></h3>
+                    <p>Современное техническое оснащение фабрики,который позволяет выпускать изделия высокого качества с точной посадкой и стабильными стандартами пошива в каждом заказе .</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">📦</div>
+                    <h3></h3>
+                    <p>Наши модели помогают партнерам масштабировать продажи , развивать бренд и выходить на миллионные обороты на маркетплейсах , благодаря востребованному ассортименту , качеству и высокой повторяемости заказов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА ЗАЯВКИ -->
+    <section id="calculate" class="form-section">
+        <div class="container">
+            <div class="section-header">
+                <h2></h2>
+                <p style="margin-top: 15px; color: #666;"></p>
+            </div>
+            <div class="container">
+                <div class="form-box" style="max-width: 500px; margin: 0 auto;">
+                    <h3 style="margin-bottom: 15px; font-size: 22px; font-weight: 700;">Создаём качественный продукт и выстраиваем надежное партнерство . По всем вопросам и заказам обращайтесь.</h3>
+                    <p style="color: #666; margin-bottom: 30px; font-size: 15px;">.</p>
+
+                    <a href="https://wa.me/996700666692?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%D1%88%D0%B8%D0%B2%D0%B0%20%D0%B2%20FIRE.PRO"
+                        target="_blank" class="btn-main"
+                        style="display: block; background-color: #25D366; color: #fff; text-decoration: none; font-weight: 700;">
+                        💬 Обсудить заказ в WhatsApp
+                    </a>
+                </div>
+            </div>
+    </section>
+
+
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h2 class="family">Fire <span>.kg</span></h2>
+                    <p>Профессиональный пошив коллекций.</p>
+                </div>
+                <div class="footer-contacts">
+                    <p>г. Бишкек, ул. Элебесова, 126</p>
+                    <p>Тел: <a href="https://wa.me/996700666692" style="color: #fff; text-decoration: none;">+996 700 66
+                            66 92</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2026 Швейное производство FIRE. Все права защищены.</div>
+                <div></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Находим наше лого и иконку пламени
+        const logoLink = document.getElementById('logoLink');
+        const fireIcon = document.querySelector('.fire-icon');
+
+        logoLink.addEventListener('click', function (e) {
+            e.preventDefault(); // Отменяем обычный прыжок страницы вверх
+
+            // Добавляем класс сгорания
+            fireIcon.classList.add('burn-effect');
+
+            // Через 2 секунды (когда анимация полностью отыграет), возвращаем пламя назад
+            setTimeout(() => {
+                fireIcon.classList.remove('burn-effect');
+            }, 2000);
+        });
+        
+           
+    </script>
+
+</body>
+
+</html>
